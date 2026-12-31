@@ -1,0 +1,3 @@
+PiOS checks for signed releases when you sign in and every six hours while you’re online. Open Software Update anytime to check manually. You decide when to install.
+
+If a check fails, reconnect and try again. PiOS rejects damaged packages. A live session resets on restart. Install PiOS to keep updates.
