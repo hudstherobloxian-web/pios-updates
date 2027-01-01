@@ -2,7 +2,8 @@ City search data adapted from GeoNames cities15000. Fields have been selected, g
 https://www.geonames.org/  CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
 
 
-Settings and compositor
+Settings, compositor and file manager
+File manager source https://github.com/cutefishos/filemanager
 Copyright 2026 Reion Wong <reionwong@gmail.com>
 
 Redistribution and use in source and binary forms, with or without
