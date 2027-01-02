@@ -1,1 +1,1813 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';form-action 'none'"><title>PiOS</title><body></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" href="pios-logo.png">
+  <title>PiOS Update Software</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #ffffff;
+      color: #000000;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.62;
+      margin: 0;
+      padding: 26px 20px 64px 20px;
+    }
+    .page-shell { max-width: 1220px; margin: 0 auto; }
+    a { color: #000000; text-decoration: underline; }
+    a:hover { background-color: #000000; color: #ffffff; text-decoration: none; }
+    .header-box {
+      border: 2px solid #000000;
+      padding: 24px 28px 18px 28px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+    .header-logo { display: block; height: 76px; width: auto; margin: 0 auto 10px auto; }
+    .header-box h1 { margin: 0 0 6px 0; font-size: 24px; font-weight: bold; letter-spacing: 0.6px; }
+    .header-subtitle { margin: 0 0 14px 0; font-size: 12.5px; color: #222222; }
+    .header-meta-bar { border-top: 1px solid #000000; padding-top: 10px; font-size: 11.2px; color: #333333; line-height: 1.6; }
+    .layout { display: flex; align-items: flex-start; gap: 26px; }
+    .sidebar {
+      width: 304px;
+      flex: 0 0 304px;
+      position: sticky;
+      top: 14px;
+      max-height: calc(100vh - 28px);
+      overflow-y: auto;
+      border: 1px solid #000000;
+      padding: 12px 13px;
+      background-color: #ffffff;
+    }
+    .sidebar-title {
+      margin: 0 0 8px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #000000;
+      font-size: 11.5px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+    }
+    .toc-group {
+      margin: 10px 0 4px 0;
+      padding-top: 6px;
+      border-top: 1px solid #dddddd;
+      font-size: 10.2px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      color: #444444;
+    }
+    .toc-group:first-of-type { margin-top: 4px; padding-top: 0; border-top: none; }
+    .toc-list { margin: 0; padding-left: 30px; font-size: 10.8px; line-height: 1.38; }
+    .toc-list li { margin-bottom: 2.5px; }
+    .sidebar-note {
+      margin: 12px 0 0 0;
+      padding-top: 8px;
+      border-top: 1px solid #cccccc;
+      font-size: 10.5px;
+      color: #444444;
+      line-height: 1.45;
+    }
+    .content { flex: 1 1 auto; min-width: 0; }
+    .part-banner {
+      border: 2px solid #000000;
+      padding: 10px 16px;
+      margin: 34px 0 18px 0;
+      background-color: #f2f2f2;
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .notice-box {
+      border: 1px solid #000000;
+      padding: 14px 18px;
+      margin: 0 0 18px 0;
+      background-color: #f9f9f9;
+    }
+    .notice-box p { margin: 0 0 6px 0; }
+    .notice-box p:last-child { margin-bottom: 0; }
+    .summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 22px 0; }
+    .summary-card { border: 1px solid #000000; padding: 11px 14px; }
+    .summary-card h3 { margin: 0 0 4px 0; font-size: 11.2px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .summary-card p { margin: 0; font-size: 11.8px; line-height: 1.48; }
+    section { margin-bottom: 24px; border-top: 1px solid #000000; padding-top: 13px; scroll-margin-top: 14px; }
+    h2 { font-size: 14px; font-weight: bold; margin: 0 0 9px 0; text-transform: uppercase; letter-spacing: 0.3px; }
+    h3 { font-size: 12.2px; font-weight: bold; margin: 12px 0 5px 0; }
+    p { margin: 0 0 8px 0; }
+    ul, ol { margin: 0 0 10px 0; padding-left: 24px; }
+    li { margin-bottom: 4.5px; }
+    .clause { margin: 0 0 8px 0; padding-left: 4px; }
+    .clause-id { font-weight: bold; }
+    dl { margin: 0 0 10px 0; }
+    dt { font-weight: bold; margin-top: 10px; }
+    dd { margin: 2px 0 0 20px; }
+    .table-wrap { overflow-x: auto; margin: 9px 0 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.6px; }
+    th, td { border: 1px solid #000000; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { font-weight: bold; text-transform: uppercase; font-size: 10.6px; background-color: #f2f2f2; }
+    .callout { border-left: 3px solid #000000; padding: 8px 13px; margin: 9px 0 11px 0; background-color: #f7f7f7; }
+    .callout p:last-child { margin-bottom: 0; }
+    .caps-block { border: 1px solid #000000; padding: 11px 14px; margin: 9px 0 11px 0; font-size: 11.6px; line-height: 1.56; }
+    .caps-block p:last-child { margin-bottom: 0; }
+    pre {
+      border: 1px solid #000000;
+      padding: 12px 14px;
+      margin: 9px 0 12px 0;
+      overflow-x: auto;
+      font-size: 11.5px;
+      line-height: 1.5;
+      background-color: #fafafa;
+    }
+    .back-top { display: inline-block; margin-top: 5px; font-size: 10.5px; color: #444444; }
+    footer {
+      margin-top: 38px;
+      border-top: 2px solid #000000;
+      padding-top: 18px;
+      font-size: 11.5px;
+      color: #333333;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-logo { height: 40px; width: auto; }
+    .footer-text p { margin: 0 0 3px 0; }
+    @media (max-width: 900px) {
+      .layout { flex-direction: column; gap: 20px; }
+      .sidebar { position: static; width: 100%; flex: none; max-height: none; }
+      .toc-list { columns: 2; column-gap: 22px; }
+    }
+    @media (max-width: 600px) {
+      .summary-grid { grid-template-columns: 1fr; }
+      .toc-list { columns: 1; }
+      body { padding: 16px 14px 44px 14px; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+    @media print {
+      .sidebar, .back-top { display: none; }
+      .layout { display: block; }
+      body { padding: 0; }
+      section { break-inside: avoid-page; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="page-shell">
+
+    <header class="header-box">
+      <img src="pios-logo.png" alt="PiOS Logo" class="header-logo">
+      <h1>PiOS Update Software</h1>
+      <p class="header-subtitle">Official Terms of Use, Usage Policy, User Manuals, Failure &amp; Recovery Handbook, Legal Notices &amp; Reference</p>
+      <div class="header-meta-bar">
+        Document ID: PIOS-UPD-MAN-125 &nbsp;|&nbsp;
+        Effective Date: January 2, 2027 &nbsp;|&nbsp;
+        Last Reviewed: January 2, 2027 &nbsp;|&nbsp;
+        Sections: 125 &nbsp;|&nbsp;
+        Parts: I–IX &nbsp;|&nbsp;
+        Status: Active Public Notice
+      </div>
+    </header>
+
+    <div class="layout">
+
+      <aside class="sidebar" aria-label="Contents">
+        <p class="sidebar-title">Contents (1–125)</p>
+
+        <p class="toc-group">Part I — Foundation (1–10)</p>
+        <ol class="toc-list" start="1">
+          <li><a href="#s001">Purpose &amp; Acceptance</a></li>
+          <li><a href="#s002">Document Control</a></li>
+          <li><a href="#s003">Rules of Interpretation</a></li>
+          <li><a href="#s004">Definitions</a></li>
+          <li><a href="#s005">Scope of Application</a></li>
+          <li><a href="#s006">Eligibility &amp; Age Rules</a></li>
+          <li><a href="#s007">Authority for Organizations</a></li>
+          <li><a href="#s008">Permitted Use &amp; License</a></li>
+          <li><a href="#s009">Personal &amp; Household Use</a></li>
+          <li><a href="#s010">Device Scope &amp; Transfers</a></li>
+        </ol>
+
+        <p class="toc-group">Part II — Policies &amp; Restrictions (11–25)</p>
+        <ol class="toc-list" start="11">
+          <li><a href="#s011">Prohibited Conduct Overview</a></li>
+          <li><a href="#s012">Copying &amp; Duplication</a></li>
+          <li><a href="#s013">Mirroring &amp; Re-Hosting</a></li>
+          <li><a href="#s014">Hotlinking &amp; Proxying</a></li>
+          <li><a href="#s015">Redistribution &amp; Sharing</a></li>
+          <li><a href="#s016">Modification &amp; Repackaging</a></li>
+          <li><a href="#s017">Derivative &amp; Unofficial Builds</a></li>
+          <li><a href="#s018">Reverse Engineering</a></li>
+          <li><a href="#s019">Safeguards &amp; Warnings</a></li>
+          <li><a href="#s020">Automated Access &amp; Scraping</a></li>
+          <li><a href="#s021">Network Abuse &amp; Fair Use</a></li>
+          <li><a href="#s022">Impersonation &amp; Affiliation</a></li>
+          <li><a href="#s023">Unlawful &amp; Harmful Use</a></li>
+          <li><a href="#s024">Notice Preservation</a></li>
+          <li><a href="#s025">Allowed vs. Not Allowed</a></li>
+        </ol>
+
+        <p class="toc-group">Part III — IP &amp; Submissions (26–30)</p>
+        <ol class="toc-list" start="26">
+          <li><a href="#s026">Intellectual Property</a></li>
+          <li><a href="#s027">Name &amp; Logo Policy</a></li>
+          <li><a href="#s028">Linking &amp; Citation Rules</a></li>
+          <li><a href="#s029">Feedback &amp; Suggestions</a></li>
+          <li><a href="#s030">Unsolicited Submissions</a></li>
+        </ol>
+
+        <p class="toc-group">Part IV — Releases &amp; Lifecycle (31–44)</p>
+        <ol class="toc-list" start="31">
+          <li><a href="#s031">Update Delivery Policy</a></li>
+          <li><a href="#s032">Release Categories</a></li>
+          <li><a href="#s033">Scheduling &amp; Frequency</a></li>
+          <li><a href="#s034">Restart Requirements</a></li>
+          <li><a href="#s035">Version Transitions &amp; Rollback</a></li>
+          <li><a href="#s036">Hardware Compatibility</a></li>
+          <li><a href="#s037">Peripherals &amp; Outside Apps</a></li>
+          <li><a href="#s038">Power, Storage &amp; Network</a></li>
+          <li><a href="#s039">Service Availability</a></li>
+          <li><a href="#s040">Maintenance &amp; Outages</a></li>
+          <li><a href="#s041">Critical-Use Prohibition</a></li>
+          <li><a href="#s042">Legacy Releases</a></li>
+          <li><a href="#s043">Feature Changes &amp; Retirement</a></li>
+          <li><a href="#s044">Discontinuation Policy</a></li>
+        </ol>
+
+        <p class="toc-group">Part V — Safety &amp; Duties (45–50)</p>
+        <ol class="toc-list" start="45">
+          <li><a href="#s045">Official Sources Only</a></li>
+          <li><a href="#s046">Canceled &amp; Blocked Updates</a></li>
+          <li><a href="#s047">Untrusted Networks</a></li>
+          <li><a href="#s048">Internal Safeguards Notice</a></li>
+          <li><a href="#s049">User Responsibilities</a></li>
+          <li><a href="#s050">Backup &amp; Data Protection</a></li>
+        </ol>
+
+        <p class="toc-group">Part VI — User Manuals (51–78)</p>
+        <ol class="toc-list" start="51">
+          <li><a href="#s051">Manual Overview</a></li>
+          <li><a href="#s052">Quick-Start Update Manual</a></li>
+          <li><a href="#s053">First-Time User Walkthrough</a></li>
+          <li><a href="#s054">Pre-Update Inspection</a></li>
+          <li><a href="#s055">Full Backup Manual</a></li>
+          <li><a href="#s056">Choosing Backup Storage</a></li>
+          <li><a href="#s057">Checking Your Backups</a></li>
+          <li><a href="#s058">Freeing Storage Safely</a></li>
+          <li><a href="#s059">Power &amp; Adapter Manual</a></li>
+          <li><a href="#s060">Battery Device Manual</a></li>
+          <li><a href="#s061">Home Network Preparation</a></li>
+          <li><a href="#s062">Wired vs. Wireless Manual</a></li>
+          <li><a href="#s063">Running an Update Step-by-Step</a></li>
+          <li><a href="#s064">Reading On-Screen Prompts</a></li>
+          <li><a href="#s065">Post-Update Restart Manual</a></li>
+          <li><a href="#s066">First-Boot Verification</a></li>
+          <li><a href="#s067">Display &amp; Resolution Check</a></li>
+          <li><a href="#s068">Sound &amp; Audio Check</a></li>
+          <li><a href="#s069">Keyboard, Mouse &amp; Touch</a></li>
+          <li><a href="#s070">Network &amp; Wi-Fi Check</a></li>
+          <li><a href="#s071">Storage &amp; Files Check</a></li>
+          <li><a href="#s072">Date, Time &amp; Region Check</a></li>
+          <li><a href="#s073">Accessories Check Manual</a></li>
+          <li><a href="#s074">Multiple Household Devices</a></li>
+          <li><a href="#s075">Classroom &amp; Club Manual</a></li>
+          <li><a href="#s076">Updating While Traveling</a></li>
+          <li><a href="#s077">Long-Idle Device Manual</a></li>
+          <li><a href="#s078">Saving &amp; Printing Offline</a></li>
+        </ol>
+
+        <p class="toc-group">Part VII — Failure &amp; Recovery (79–108)</p>
+        <ol class="toc-list" start="79">
+          <li><a href="#s079">Failure Golden Rules</a></li>
+          <li><a href="#s080">Failure Severity Guide</a></li>
+          <li><a href="#s081">First 5 Minutes Checklist</a></li>
+          <li><a href="#s082">Update Will Not Start</a></li>
+          <li><a href="#s083">Option or Button Unavailable</a></li>
+          <li><a href="#s084">Connection Drops Mid-Update</a></li>
+          <li><a href="#s085">Slow or Stalled Progress</a></li>
+          <li><a href="#s086">Progress Bar Looks Frozen</a></li>
+          <li><a href="#s087">Update Cancels Automatically</a></li>
+          <li><a href="#s088">Warning Message Stops Update</a></li>
+          <li><a href="#s089">Insufficient Storage Space</a></li>
+          <li><a href="#s090">Low Battery or Power Loss</a></li>
+          <li><a href="#s091">Shutdown During Restart</a></li>
+          <li><a href="#s092">Slow Restart After Update</a></li>
+          <li><a href="#s093">Stuck Starting Up</a></li>
+          <li><a href="#s094">Blank or Black Screen</a></li>
+          <li><a href="#s095">Wrong Display Resolution</a></li>
+          <li><a href="#s096">Keyboard or Mouse Dead</a></li>
+          <li><a href="#s097">No Sound or Missing Audio</a></li>
+          <li><a href="#s098">Wi-Fi or Network Missing</a></li>
+          <li><a href="#s099">Hotel / Captive Portal Block</a></li>
+          <li><a href="#s100">Work / School Filter Block</a></li>
+          <li><a href="#s101">Wrong System Clock</a></li>
+          <li><a href="#s102">Changes Not Showing Up</a></li>
+          <li><a href="#s103">Repeated Failure Loop</a></li>
+          <li><a href="#s104">Unofficial File Installed</a></li>
+          <li><a href="#s105">Settings or Layout Changed</a></li>
+          <li><a href="#s106">Accessory Stopped Working</a></li>
+          <li><a href="#s107">Service Outage or Down</a></li>
+          <li><a href="#s108">Recovery Log Template</a></li>
+        </ol>
+
+        <p class="toc-group">Part VIII — Legal &amp; Governance (109–122)</p>
+        <ol class="toc-list" start="109">
+          <li><a href="#s109">Commercial &amp; Resale Policy</a></li>
+          <li><a href="#s110">Schools &amp; Non-Profits</a></li>
+          <li><a href="#s111">Repair Shops &amp; Technicians</a></li>
+          <li><a href="#s112">Privacy &amp; Data Notice</a></li>
+          <li><a href="#s113">Third-Party Notices</a></li>
+          <li><a href="#s114">Legal &amp; Export Compliance</a></li>
+          <li><a href="#s115">Accessibility Notice</a></li>
+          <li><a href="#s116">Reporting Issues &amp; Misuse</a></li>
+          <li><a href="#s117">Safe Troubleshooting Limits</a></li>
+          <li><a href="#s118">Enforcement &amp; Termination</a></li>
+          <li><a href="#s119">Disclaimer of Warranties</a></li>
+          <li><a href="#s120">Liability &amp; Indemnification</a></li>
+          <li><a href="#s121">General Legal Terms</a></li>
+          <li><a href="#s122">Document Change Log</a></li>
+        </ol>
+
+        <p class="toc-group">Part IX — Quick Reference (123–125)</p>
+        <ol class="toc-list" start="123">
+          <li><a href="#s123">Master Symptom-to-Fix Matrix</a></li>
+          <li><a href="#s124">Plain-Language Glossary</a></li>
+          <li><a href="#s125">Frequently Asked Questions</a></li>
+        </ol>
+
+        <p class="sidebar-note">
+          PiOS Update Software<br>
+          125-section plain-text handbook.<br>
+          <a href="#top">Back to top</a> &nbsp;|&nbsp; <a href="NOTICE.txt">NOTICE.txt</a>
+        </p>
+      </aside>
+
+      <main class="content">
+
+        <div class="notice-box">
+          <p><strong>IMPORTANT — READ CAREFULLY BEFORE USE:</strong> This document is the complete official terms of use, license policy, user manual suite, failure-and-recovery handbook, and legal reference for <strong>PiOS Update Software</strong> (Sections 1–125).</p>
+          <p>By viewing this page, using Official Channels, or updating any device with PiOS Update Software, you accept all applicable terms, restrictions, disclaimers, and responsibilities listed below. Use the Contents list on the left to jump directly to policies, step-by-step manuals, or failure fixes.</p>
+        </div>
+
+        <div class="summary-grid" aria-label="At-a-Glance Summary">
+          <div class="summary-card">
+            <h3>Policy &amp; Terms (1–50)</h3>
+            <p>Covers permitted use, strict no-copying rules, official channels only, release lifecycle, responsibilities, and backups.</p>
+          </div>
+          <div class="summary-card">
+            <h3>User Manuals (51–78)</h3>
+            <p>Step-by-step plain-text guides for backing up, checking space/power/network, updating, restarting, and verifying devices.</p>
+          </div>
+          <div class="summary-card">
+            <h3>Failure &amp; Fixes (79–108)</h3>
+            <p>Dedicated recovery guides for every common update failure, screen/audio/input/network issue, power loss, and retry loop.</p>
+          </div>
+          <div class="summary-card">
+            <h3>Legal &amp; Reference (109–125)</h3>
+            <p>Commercial rules, privacy statement, <code>NOTICE.txt</code> carve-out, warranties, liability, symptom matrix, glossary, and 30-item FAQ.</p>
+          </div>
+        </div>
+
+        <!-- PART I -->
+        <div class="part-banner">Part I — Foundation, Control &amp; Definitions (Sections 1–10)</div>
+
+        <section id="s001">
+          <h2>1. Purpose &amp; Acceptance</h2>
+          <p class="clause"><span class="clause-id">1.1 Purpose.</span> PiOS Update Software delivers official software updates, bug fixes, maintenance improvements, and user-facing notices for Supported Devices running PiOS. This publication brings together the governing Terms, practical user manuals, and failure recovery guides in one plain-text reference.</p>
+          <p class="clause"><span class="clause-id">1.2 Binding Agreement.</span> Accessing this page, connecting to Official Channels, or applying updates constitutes your acceptance of all applicable rules in Sections 1 through 125.</p>
+          <p class="clause"><span class="clause-id">1.3 Non-Acceptance.</span> If you disagree with any rule herein, or cannot lawfully comply where you live, stop accessing and using PiOS Update Software immediately.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s002">
+          <h2>2. Document Control</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Official Title</th><td>PiOS Update Software — Policy, Manuals, Failure Handbook &amp; Legal Reference</td></tr>
+                <tr><th>Document ID</th><td>PIOS-UPD-MAN-125</td></tr>
+                <tr><th>Effective Date</th><td>January 2, 2027</td></tr>
+                <tr><th>Last Reviewed</th><td>January 2, 2027</td></tr>
+                <tr><th>Structure</th><td>9 Parts, 125 numbered sections</td></tr>
+                <tr><th>Publication Status</th><td>Active — Public Plain-Text Notice</td></tr>
+                <tr><th>Companion File</th><td><a href="NOTICE.txt">NOTICE.txt</a> (third-party copyright notices and upstream licenses)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="clause"><span class="clause-id">2.1 Authoritative Copy.</span> Printed or saved copies are for personal convenience; the current live version published via Official Channels always supersedes older copies.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s003">
+          <h2>3. Rules of Interpretation</h2>
+          <p class="clause"><span class="clause-id">3.1 Headings.</span> Part banners, section titles, and summary boxes help you navigate and do not narrow the full meaning of numbered clauses.</p>
+          <p class="clause"><span class="clause-id">3.2 Examples.</span> Words like "including," "such as," and "for example" illustrate scope without limiting general rules.</p>
+          <p class="clause"><span class="clause-id">3.3 Plural &amp; Singular.</span> Singular terms include the plural and vice versa whenever context requires.</p>
+          <p class="clause"><span class="clause-id">3.4 Upstream License Priority.</span> For any individual Third-Party Material listed in <code>NOTICE.txt</code>, its upstream license governs where it conflicts with a general restriction here.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s004">
+          <h2>4. Definitions</h2>
+          <dl>
+            <dt>"Agreement" or "Terms"</dt><dd>All 125 sections of this document, including tables, checklists, manuals, notices, and references to <code>NOTICE.txt</code>.</dd>
+            <dt>"PiOS"</dt><dd>The PiOS operating environment, user interface, utilities, and related system features for Supported Devices.</dd>
+            <dt>"PiOS Update Software"</dt><dd>The official update offering, client experience, Official Channels, and distribution service for Supported Devices.</dd>
+            <dt>"Update Materials"</dt><dd>All files, updates, fixes, notices, release notes, guides, logos, text, and assets made available via PiOS Update Software.</dd>
+            <dt>"Official Channel"</dt><dd>An authorized source controlled directly by the Maintainer for delivering PiOS Update Software and official notices.</dd>
+            <dt>"Unofficial Source"</dt><dd>Any third-party site, forum, chat attachment, mirror, cloud folder, re-upload, or private copy not approved in writing by the Maintainer.</dd>
+            <dt>"Supported Device"</dt><dd>A device running an eligible, supported installation of PiOS intended to receive official updates.</dd>
+            <dt>"Maintainer"</dt><dd>The operator, publisher, and rights holder overseeing PiOS Update Software and this document.</dd>
+            <dt>"User," "You," or "Your"</dt><dd>Any visitor, individual, parent, student, educator, technician, or organization using this page or PiOS Update Software.</dd>
+            <dt>"Third-Party Materials"</dt><dd>Outside software, libraries, protocols, fonts, or datasets governed by separate licenses in <code>NOTICE.txt</code>.</dd>
+            <dt>"Written Permission"</dt><dd>Explicit prior documented approval granted directly by the Maintainer before a restricted activity occurs.</dd>
+          </dl>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s005">
+          <h2>5. Scope of Application</h2>
+          <p class="clause"><span class="clause-id">5.1 Covered Activities.</span> Applies to reading this page, checking for updates, applying updates through Official Channels, following included manuals/recovery guides, and handling Update Materials.</p>
+          <p class="clause"><span class="clause-id">5.2 External Products.</span> Third-party apps, accessories, websites, ISPs, and hosting platforms remain subject to their own terms and privacy policies.</p>
+          <p class="clause"><span class="clause-id">5.3 No Informal Overrides.</span> Unofficial comments, posts, videos, or messages never alter this document.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s006">
+          <h2>6. Eligibility &amp; Age Rules</h2>
+          <p class="clause"><span class="clause-id">6.1 Legal Capacity.</span> Use PiOS Update Software only if you may lawfully accept and obey these Terms in your region.</p>
+          <p class="clause"><span class="clause-id">6.2 Minors.</span> Users under the age of majority may apply updates only with a parent, guardian, or authorized educator reviewing and accepting these Terms on their behalf.</p>
+          <p class="clause"><span class="clause-id">6.3 Restricted Access.</span> Persons barred from receiving software under applicable law may not access PiOS Update Software.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s007">
+          <h2>7. Authority for Organizations</h2>
+          <p class="clause"><span class="clause-id">7.1 Binding Authority.</span> Managing devices for a school, club, household, shop, or business confirms you have authority to accept these Terms for that group.</p>
+          <p class="clause"><span class="clause-id">7.2 Compliance Duty.</span> You must ensure every user of those devices follows Official Channels rules and copying restrictions.</p>
+          <p class="clause"><span class="clause-id">7.3 No Mirror Rights.</span> Organizational permission to update devices never grants permission to mirror, resell, or redistribute Update Materials.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s008">
+          <h2>8. Permitted Use &amp; License</h2>
+          <p class="clause"><span class="clause-id">8.1 Limited License.</span> While you comply with these Terms, you receive a limited, personal, non-exclusive, non-transferable, non-sublicensable, revocable permission to update Supported Devices via Official Channels.</p>
+          <p class="clause"><span class="clause-id">8.2 Allowed Actions.</span> Check for updates, apply official releases, follow prompts, consult manuals and recovery guides, inspect <code>NOTICE.txt</code>, and print this page for personal reference.</p>
+          <p class="clause"><span class="clause-id">8.3 Not a Sale.</span> No ownership right or implied license is transferred beyond what is expressly written here.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s009">
+          <h2>9. Personal &amp; Household Use</h2>
+          <p class="clause"><span class="clause-id">9.1 Individual Devices.</span> Personal, non-commercial updates on your own Supported Devices are permitted at no fee stated here.</p>
+          <p class="clause"><span class="clause-id">9.2 Family Sharing.</span> Immediate household members using the same Supported Device benefit under these Terms.</p>
+          <p class="clause"><span class="clause-id">9.3 No Outside Copies.</span> Household permission never allows copying or sending Update Materials outside your devices.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s010">
+          <h2>10. Device Scope &amp; Transfers</h2>
+          <p class="clause"><span class="clause-id">10.1 Device-Bound Use.</span> Updates applied to a Supported Device belong on that device.</p>
+          <p class="clause"><span class="clause-id">10.2 Transferring Hardware.</span> When selling or gifting a Supported Device, wipe personal data first and tell the recipient that future updates follow these Terms.</p>
+          <p class="clause"><span class="clause-id">10.3 No Assignment.</span> Access rights under these Terms cannot be separately rented, sold, or transferred.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <!-- PART II -->
+        <div class="part-banner">Part II — Policies, Restrictions &amp; Prohibited Conduct (Sections 11–25)</div>
+
+        <section id="s011">
+          <h2>11. Prohibited Conduct Overview</h2>
+          <p class="clause"><span class="clause-id">11.1 Strict Rule.</span> Any action outside Section 8 — or prohibited in Sections 12–24 — requires prior Written Permission.</p>
+          <p class="clause"><span class="clause-id">11.2 No Indirect Violations.</span> Asking, hiring, or helping another person or tool break these rules counts as breaking them yourself.</p>
+          <p class="clause"><span class="clause-id">11.3 Third-Party Exception.</span> Nothing in Part II limits rights granted directly by an upstream license in <code>NOTICE.txt</code> for that component alone.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s012">
+          <h2>12. Copying &amp; Duplication</h2>
+          <p class="clause"><span class="clause-id">12.1 No Copying.</span> Copying, cloning, duplicating, or archiving Update Materials for sharing or external use is prohibited without Written Permission.</p>
+          <p class="clause"><span class="clause-id">12.2 Policy Text.</span> Printing this document for personal study is fine; republishing it as your own policy is prohibited.</p>
+          <p class="clause"><span class="clause-id">12.3 Personal Backups Allowed.</span> Backing up your own photos, notes, and files before updating is always allowed and strongly advised (Section 55).</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s013">
+          <h2>13. Mirroring &amp; Re-Hosting</h2>
+          <p class="clause"><span class="clause-id">13.1 No Mirrors.</span> Mirroring, re-uploading, caching publicly, or re-hosting Update Materials on any site, cloud folder, torrent, or server is forbidden without Written Permission.</p>
+          <p class="clause"><span class="clause-id">13.2 Community Mirrors.</span> Even non-profit or "archival backup" mirrors require prior Written Permission.</p>
+          <p class="clause"><span class="clause-id">13.3 Takedown Duty.</span> Unauthorized mirrors under your control must be removed promptly upon notice.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s014">
+          <h2>14. Hotlinking &amp; Proxying</h2>
+          <p class="clause"><span class="clause-id">14.1 No Hotlinking.</span> External pages, apps, or scripts may not link directly to Official Channel files to serve outsiders.</p>
+          <p class="clause"><span class="clause-id">14.2 No Relays.</span> Running unauthorized proxies, tunnels, or relays that capture or re-serve updates to others is prohibited.</p>
+          <p class="clause"><span class="clause-id">14.3 Plain Page Links.</span> Linking plainly to this informational page is allowed under Section 28.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s015">
+          <h2>15. Redistribution &amp; Sharing</h2>
+          <p class="clause"><span class="clause-id">15.1 No File Transfers.</span> Do not send Update Materials via chat, email, USB drives, discs, LAN shares, or social media.</p>
+          <p class="clause"><span class="clause-id">15.2 No Bundling.</span> Bundling Update Materials into software packs, disk images, or paid kits requires Written Permission.</p>
+          <p class="clause"><span class="clause-id">15.3 No Paywalls.</span> Selling, tipping-gating, ad-gating, or charging access fees for PiOS updates is forbidden.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s016">
+          <h2>16. Modification &amp; Repackaging</h2>
+          <p class="clause"><span class="clause-id">16.1 No Editing.</span> Altering, patching, rewriting, stripping, or substituting Update Materials or notices is prohibited.</p>
+          <p class="clause"><span class="clause-id">16.2 No Repackaging.</span> Wrapping Update Materials inside outside installers or archives for sharing is prohibited.</p>
+          <p class="clause"><span class="clause-id">16.3 No Extras.</span> Adding ads, pop-ups, trackers, or unrelated programs to Update Materials is strictly forbidden.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s017">
+          <h2>17. Derivative &amp; Unofficial Builds</h2>
+          <p class="clause"><span class="clause-id">17.1 Unofficial Versions Banned.</span> Publishing "custom," "lite," "debloated," "modded," or "unofficial" versions of PiOS Update Software requires Written Permission.</p>
+          <p class="clause"><span class="clause-id">17.2 Risk Notice.</span> Unofficial builds mislead users and create stability and safety risks.</p>
+          <p class="clause"><span class="clause-id">17.3 Zero Support.</span> Unofficial builds receive no endorsement or support.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s018">
+          <h2>18. Reverse Engineering</h2>
+          <p class="clause"><span class="clause-id">18.1 General Bar.</span> Except where barred by mandatory law or permitted for an individual Third-Party Material in <code>NOTICE.txt</code>, do not decompile, disassemble, or reverse engineer protected parts of PiOS Update Software.</p>
+          <p class="clause"><span class="clause-id">18.2 No Bypassing Goals.</span> Never use analysis to forge updates, evade safeguards, or enable copying.</p>
+          <p class="clause"><span class="clause-id">18.3 Mandatory Rights.</span> Where non-waivable local law allows limited interoperability work, give prior notice when legally permitted.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s019">
+          <h2>19. Safeguards &amp; Warnings</h2>
+          <p class="clause"><span class="clause-id">19.1 Keep Protections Active.</span> Do not disable, weaken, spoof, or remove warnings, cancellations, or protective checks.</p>
+          <p class="clause"><span class="clause-id">19.2 Never Force Stops.</span> Do not try manual workarounds to push through a canceled or rejected update.</p>
+          <p class="clause"><span class="clause-id">19.3 No Interception.</span> Intercepting, altering, or replaying update traffic is strictly forbidden.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s020">
+          <h2>20. Automated Access &amp; Scraping</h2>
+          <p class="clause"><span class="clause-id">20.1 No Scrapers.</span> Bots, crawlers, spiders, and headless tools may not harvest or catalog Official Channels.</p>
+          <p class="clause"><span class="clause-id">20.2 No Bulk Pulls.</span> Scripts designed to download Update Materials repeatedly or in bulk are forbidden.</p>
+          <p class="clause"><span class="clause-id">20.3 Indexing Signal.</span> This page requests reduced search indexing; automated tools should honor that notice.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s021">
+          <h2>21. Network Abuse &amp; Fair Use</h2>
+          <p class="clause"><span class="clause-id">21.1 Reasonable Use.</span> Only use Official Channels for genuine updates on Supported Devices.</p>
+          <p class="clause"><span class="clause-id">21.2 No Attacks.</span> Floods, load tests, port scans, spam requests, or disruption attempts are prohibited.</p>
+          <p class="clause"><span class="clause-id">21.3 Throttling.</span> Abusive traffic may be limited or blocked immediately without warning.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s022">
+          <h2>22. Impersonation &amp; Affiliation</h2>
+          <p class="clause"><span class="clause-id">22.1 No Fake Pages.</span> Never run websites, accounts, or bots posing as official PiOS Update Software channels.</p>
+          <p class="clause"><span class="clause-id">22.2 No False Approval.</span> Do not imply sponsorship, certification, or partnership without Written Permission.</p>
+          <p class="clause"><span class="clause-id">22.3 No Fabricated Notices.</span> Never invent "official" announcements or edited policy pages.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s023">
+          <h2>23. Unlawful &amp; Harmful Use</h2>
+          <p class="clause"><span class="clause-id">23.1 Legal Conduct.</span> Use must never violate local, national, or international laws.</p>
+          <p class="clause"><span class="clause-id">23.2 Zero Malware.</span> Attaching spyware, ransomware, deceptive redirects, or harmful programs to anything labeled PiOS is forbidden.</p>
+          <p class="clause"><span class="clause-id">23.3 Respect Rights.</span> Do not infringe privacy, copyright, trademark, or rights of any third party.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s024">
+          <h2>24. Notice Preservation</h2>
+          <p class="clause"><span class="clause-id">24.1 Keep Notices.</span> Never remove, hide, or edit copyright statements, disclaimers, document IDs, or warnings.</p>
+          <p class="clause"><span class="clause-id">24.2 Attribution Link.</span> Keep references to <code>NOTICE.txt</code> intact in all permitted references.</p>
+          <p class="clause"><span class="clause-id">24.3 No Altered Copies.</span> Deleting sections from this notice and showing it as official is forbidden.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s025">
+          <h2>25. Allowed vs. Not Allowed</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Action</th><th>Status</th><th>Ref</th></tr></thead>
+              <tbody>
+                <tr><td>Updating your own Supported Device via Official Channels</td><td><strong>Allowed</strong></td><td>8, 9</td></tr>
+                <tr><td>Reading, bookmarking, or printing this manual for personal use</td><td><strong>Allowed</strong></td><td>2, 78</td></tr>
+                <tr><td>Backing up personal photos, files, and settings before updating</td><td><strong>Allowed</strong></td><td>50, 55</td></tr>
+                <tr><td>Posting a plain, truthful link to this page</td><td><strong>Allowed</strong></td><td>14, 28</td></tr>
+                <tr><td>Reading third-party credits in <code>NOTICE.txt</code></td><td><strong>Allowed</strong></td><td>3, 113</td></tr>
+                <tr><td>Copying or mirroring Update Materials on external sites</td><td><strong>Not Allowed</strong></td><td>12, 13</td></tr>
+                <tr><td>Hotlinking, proxying, or sharing files by chat/email/USB</td><td><strong>Not Allowed</strong></td><td>14, 15</td></tr>
+                <tr><td>Modifying, repackaging, or posting unofficial builds</td><td><strong>Not Allowed</strong></td><td>16, 17</td></tr>
+                <tr><td>Reverse engineering protected parts or bypassing warnings</td><td><strong>Not Allowed</strong></td><td>18, 19</td></tr>
+                <tr><td>Scraping, bots, bulk pulls, or stress tests</td><td><strong>Not Allowed</strong></td><td>20, 21</td></tr>
+                <tr><td>Impersonating PiOS, paywalling updates, or stripping notices</td><td><strong>Not Allowed</strong></td><td>22, 24, 109</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <!-- PART III -->
+        <div class="part-banner">Part III — Ownership, Branding &amp; Submissions (Sections 26–30)</div>
+
+        <section id="s026">
+          <h2>26. Intellectual Property</h2>
+          <p class="clause"><span class="clause-id">26.1 Ownership.</span> Original works, text, layout, manuals, visuals, and branding in PiOS Update Software belong exclusively to the Maintainer and rights holders (excluding Third-Party Materials).</p>
+          <p class="clause"><span class="clause-id">26.2 No Transfer.</span> Access never transfers copyright or ownership.</p>
+          <p class="clause"><span class="clause-id">26.3 Reserved Rights.</span> Every right not explicitly granted is reserved.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s027">
+          <h2>27. Name &amp; Logo Policy</h2>
+          <p class="clause"><span class="clause-id">27.1 Identity Protection.</span> "PiOS," "PiOS Update Software," and the PiOS logo shown on this page identify official materials.</p>
+          <p class="clause"><span class="clause-id">27.2 Restricted Placements.</span> Do not place the logo or name in domains, app names, storefronts, ads, or handles implying official status without Written Permission.</p>
+          <p class="clause"><span class="clause-id">27.3 Plain Reference.</span> Accurate plain-text mentions describing the software are fine when no endorsement is implied.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s028">
+          <h2>28. Linking &amp; Citation Rules</h2>
+          <p class="clause"><span class="clause-id">28.1 Permitted Links.</span> Link plainly using truthful labels like "PiOS Update Software Policy &amp; Manuals."</p>
+          <p class="clause"><span class="clause-id">28.2 No Misleading Framing.</span> Never frame this page inside ads, paywalls, or fake headers.</p>
+          <p class="clause"><span class="clause-id">28.3 Clean Context.</span> Never place links beside unofficial downloads suggesting those files are official.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s029">
+          <h2>29. Feedback &amp; Suggestions</h2>
+          <p class="clause"><span class="clause-id">29.1 Voluntary.</span> Sending ideas, bug notes, or feature requests is voluntary.</p>
+          <p class="clause"><span class="clause-id">29.2 Perpetual Permission.</span> Feedback grants the Maintainer a worldwide, royalty-free, irrevocable right to use or ignore it without payment, credit, or confidentiality.</p>
+          <p class="clause"><span class="clause-id">29.3 No Reply Duty.</span> Submitting Feedback creates no duty to reply or implement changes.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s030">
+          <h2>30. Unsolicited Submissions</h2>
+          <p class="clause"><span class="clause-id">30.1 No Secrets.</span> Never send trade secrets, private materials, or someone else's copyrighted work.</p>
+          <p class="clause"><span class="clause-id">30.2 Non-Confidential.</span> Unsolicited items without a signed confidentiality agreement are not confidential.</p>
+          <p class="clause"><span class="clause-id">30.3 Independent Work.</span> The Maintainer remains free to develop similar ideas independently.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <!-- PART IV -->
+        <div class="part-banner">Part IV — Releases, Compatibility &amp; Lifecycle (Sections 31–44)</div>
+
+        <section id="s031">
+          <h2>31. Update Delivery Policy</h2>
+          <p class="clause"><span class="clause-id">31.1 Official Path.</span> Updates are delivered solely through Official Channels.</p>
+          <p class="clause"><span class="clause-id">31.2 Prompts.</span> Users may be alerted when updates are ready and asked to confirm before installing.</p>
+          <p class="clause"><span class="clause-id">31.3 Timing Choice.</span> Save open work and choose a calm window with steady power and trusted internet.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s032">
+          <h2>32. Release Categories</h2>
+          <ul>
+            <li><strong>Feature Releases:</strong> New options, interface tweaks, or usability improvements.</li>
+            <li><strong>Maintenance &amp; Fixes:</strong> Corrections for bugs, glitches, or display quirks.</li>
+            <li><strong>Stability Updates:</strong> Everyday smoothness and reliability refinements.</li>
+            <li><strong>Compatibility Releases:</strong> Keeping Supported Devices operating dependably.</li>
+            <li><strong>Documentation Updates:</strong> Revisions to user manuals, notices, and Terms.</li>
+          </ul>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s033">
+          <h2>33. Scheduling &amp; Frequency</h2>
+          <p class="clause"><span class="clause-id">33.1 As-Ready.</span> Releases arrive when ready — no daily, weekly, or monthly schedule is promised.</p>
+          <p class="clause"><span class="clause-id">33.2 Flexible Delays.</span> Updates may be paused, delayed, or skipped without notice.</p>
+          <p class="clause"><span class="clause-id">33.3 Rumors.</span> Unreleased ideas or discussions are never binding promises.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s034">
+          <h2>34. Restart Requirements</h2>
+          <p class="clause"><span class="clause-id">34.1 Reboot Needed.</span> Many updates require a full restart before all changes appear and run cleanly.</p>
+          <p class="clause"><span class="clause-id">34.2 Save First.</span> Save open files and close programs before restarting.</p>
+          <p class="clause"><span class="clause-id">34.3 Avoid Delaying.</span> Running too long without restarting after an update can leave mixed behavior until you reboot.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s035">
+          <h2>35. Version Transitions &amp; Rollback</h2>
+          <p class="clause"><span class="clause-id">35.1 Forward Path.</span> Updates are built to move devices forward to newer releases.</p>
+          <p class="clause"><span class="clause-id">35.2 No Rollback Promise.</span> Returning to an older release after updating is not guaranteed.</p>
+          <p class="clause"><span class="clause-id">35.3 Changing Layouts.</span> Visual styles and defaults can change between releases.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s036">
+          <h2>36. Hardware Compatibility</h2>
+          <p class="clause"><span class="clause-id">36.1 Eligible Devices.</span> Intended solely for Supported Devices running eligible PiOS installations.</p>
+          <p class="clause"><span class="clause-id">36.2 Variance.</span> Features and responsiveness vary across hardware models, displays, and setups.</p>
+          <p class="clause"><span class="clause-id">36.3 Unsupported Risk.</span> Installing on damaged or unsupported hardware is at your sole risk.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s037">
+          <h2>37. Peripherals &amp; Outside Apps</h2>
+          <p class="clause"><span class="clause-id">37.1 Accessories.</span> Third-party monitors, keyboards, mice, audio gear, and drives may behave differently after updating.</p>
+          <p class="clause"><span class="clause-id">37.2 Outside Programs.</span> Apps from other publishers may require their own updates.</p>
+          <p class="clause"><span class="clause-id">37.3 No Blanket Promise.</span> Compatibility with every outside accessory or program is not guaranteed.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s038">
+          <h2>38. Power, Storage &amp; Network</h2>
+          <p class="clause"><span class="clause-id">38.1 Power.</span> Keep reliable power connected during the entire update.</p>
+          <p class="clause"><span class="clause-id">38.2 Storage.</span> Keep generous free space before starting.</p>
+          <p class="clause"><span class="clause-id">38.3 Data Costs.</span> ISP, broadband, or mobile hotspot data charges are your responsibility.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s039">
+          <h2>39. Service Availability</h2>
+          <p class="clause"><span class="clause-id">39.1 No SLA.</span> Provided "as available" with no uptime commitment or speed promise.</p>
+          <p class="clause"><span class="clause-id">39.2 Regional Effects.</span> Download speeds vary by ISP, routing, and geography.</p>
+          <p class="clause"><span class="clause-id">39.3 No Credits.</span> Slowness or downtime creates no right to reimbursement or claim.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s040">
+          <h2>40. Maintenance &amp; Outages</h2>
+          <p class="clause"><span class="clause-id">40.1 Routine Windows.</span> Official Channels may pause briefly for maintenance without individual notices.</p>
+          <p class="clause"><span class="clause-id">40.2 External Outages.</span> Hosting providers, internet backbones, or power incidents may interrupt access.</p>
+          <p class="clause"><span class="clause-id">40.3 Wait &amp; Retry.</span> Always wait for service recovery instead of looking for unofficial downloads.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s041">
+          <h2>41. Critical-Use Prohibition</h2>
+          <div class="callout">
+            <p><strong>NO HIGH-RISK USE:</strong> Do not rely on PiOS Update Software in medical, life-support, aviation, emergency dispatch, power/nuclear, industrial safety, or autonomous-control environments where failure or delay could risk injury, death, or severe damage.</p>
+          </div>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s042">
+          <h2>42. Legacy Releases</h2>
+          <p class="clause"><span class="clause-id">42.1 Retirement.</span> Older releases are not promised to remain available or supported after newer ones launch.</p>
+          <p class="clause"><span class="clause-id">42.2 Old Guides.</span> Notes from older releases may no longer match current behavior.</p>
+          <p class="clause"><span class="clause-id">42.3 Stay Current.</span> Keeping devices reasonably up to date helps avoid avoidable issues.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s043">
+          <h2>43. Feature Changes &amp; Retirement</h2>
+          <p class="clause"><span class="clause-id">43.1 Ongoing Evolution.</span> Features, settings, and visuals may be refined, moved, limited, or retired in future releases.</p>
+          <p class="clause"><span class="clause-id">43.2 No Permanence.</span> Presence of an option today does not guarantee it stays unchanged forever.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s044">
+          <h2>44. Discontinuation Policy</h2>
+          <p class="clause"><span class="clause-id">44.1 Ending Service.</span> The Maintainer may suspend or end PiOS Update Software in whole or in part at any time.</p>
+          <p class="clause"><span class="clause-id">44.2 Notice.</span> Reasonable notice may be posted when practical, though not guaranteed in urgent cases.</p>
+          <p class="clause"><span class="clause-id">44.3 Survival.</span> Restrictions on copying, branding, disclaimers, and liability survive discontinuation.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <!-- PART V -->
+        <div class="part-banner">Part V — Authenticity, Safety &amp; User Duties (Sections 45–50)</div>
+
+        <section id="s045">
+          <h2>45. Official Sources Only</h2>
+          <p class="clause"><span class="clause-id">45.1 Trusted Channels.</span> Only accept updates from Official Channels built into or authorized for PiOS Update Software.</p>
+          <p class="clause"><span class="clause-id">45.2 Counterfeit Warning.</span> Even if an outside link displays the PiOS name or logo, treat it as unofficial and untrusted.</p>
+          <p class="clause"><span class="clause-id">45.3 Unofficial Risk.</span> The Maintainer bears no responsibility for damage from outside files.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s046">
+          <h2>46. Canceled &amp; Blocked Updates</h2>
+          <p class="clause"><span class="clause-id">46.1 Treat Stops as Protection.</span> When an update pauses, warns, or cancels itself, stop and respect the message.</p>
+          <p class="clause"><span class="clause-id">46.2 Retry Safely.</span> Retry later over a clean, private, stable connection after restarting if helpful.</p>
+          <p class="clause"><span class="clause-id">46.3 Repeated Blocks.</span> Stop retrying repeatedly on a broken connection; check official notices first.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s047">
+          <h2>47. Untrusted Networks</h2>
+          <p class="clause"><span class="clause-id">47.1 Public Wi-Fi.</span> Avoid running updates on cafes, hotels, airports, or open hotspots when a private home network is available.</p>
+          <p class="clause"><span class="clause-id">47.2 Login Portals &amp; Filters.</span> Captive portals and strict proxies frequently interrupt updates (see Sections 99–100).</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s048">
+          <h2>48. Internal Safeguards Notice</h2>
+          <p class="clause"><span class="clause-id">48.1 Non-Disclosure.</span> Internal operating methods, design details, and behind-the-scenes protections are intentionally omitted from this public document.</p>
+          <p class="clause"><span class="clause-id">48.2 No Disclosure Right.</span> Nothing here grants a right to probe, demand, or publish internal system details.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s049">
+          <h2>49. User Responsibilities</h2>
+          <ul>
+            <li>Update only Supported Devices you own or may lawfully manage.</li>
+            <li>Keep current independent backups before every update.</li>
+            <li>Provide steady power, free storage, and reliable private internet.</li>
+            <li>Avoid shutting down or unplugging mid-update, and restart when advised.</li>
+            <li>Follow all copying, branding, and Official Channels rules.</li>
+          </ul>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s050">
+          <h2>50. Backup &amp; Data Protection</h2>
+          <p class="clause"><span class="clause-id">50.1 Sole Duty.</span> Protecting personal files, photos, projects, and settings is your sole responsibility.</p>
+          <p class="clause"><span class="clause-id">50.2 Separate Media.</span> Back up to external storage not touched by the update.</p>
+          <p class="clause"><span class="clause-id">50.3 Not a Backup Tool.</span> PiOS Update Software cannot recover personal data that was never backed up.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <!-- PART VI: MANUALS -->
+        <div class="part-banner">Part VI — Official User Manuals &amp; Step-by-Step Guides (Sections 51–78)</div>
+
+        <section id="s051">
+          <h2>51. Manual Overview</h2>
+          <p>Part VI provides plain-language manuals covering every stage of normal updating — from first-time setup and backups through post-update verification. Every step avoids internal jargon so any household user, student, or technician can follow along calmly.</p>
+          <p>Read Section 52 for a 2-minute quick start, or follow Sections 54–73 for a complete careful update workflow.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s052">
+          <h2>52. Quick-Start Update Manual</h2>
+          <ol>
+            <li>Save and close all open files and apps.</li>
+            <li>Copy important personal files to an external backup drive.</li>
+            <li>Plug your device into reliable wall power and connect to private home Wi-Fi or wired network.</li>
+            <li>Open official PiOS Update Software and check for available updates.</li>
+            <li>Read any short release note shown, then start the update and wait uninterrupted.</li>
+            <li>Restart your device completely when prompted or when the update finishes.</li>
+            <li>Verify screen, controls, sound, network, and personal files work normally.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s053">
+          <h2>53. First-Time User Walkthrough</h2>
+          <p>If this is your first time updating PiOS:</p>
+          <ol>
+            <li>Pick a quiet 15–30 minute window when nobody needs the device urgently.</li>
+            <li>Sit near your power outlet and router if possible.</li>
+            <li>Check that you know where your personal files live so you can back them up easily.</li>
+            <li>Confirm your screen brightness is comfortable and your keyboard/mouse work before starting.</li>
+            <li>Keep this manual open on a phone or printed sheet in case you want to check a step while the device restarts.</li>
+            <li>Follow Section 63 step by step, and read every on-screen prompt fully before clicking.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s054">
+          <h2>54. Pre-Update Inspection</h2>
+          <p>Spend two minutes checking these items before touching the update option:</p>
+          <ul>
+            <li>Device is sitting on a flat, well-ventilated surface (do not cover vents).</li>
+            <li>Power cable fits snugly in both the wall outlet and the device.</li>
+            <li>No heavy storms or expected power flickering right now.</li>
+            <li>No large downloads, streams, or file transfers are competing on your network.</li>
+            <li>No loose USB drives are running active writes (eject unneeded accessories cleanly).</li>
+            <li>System date and time look reasonably accurate (see Section 72).</li>
+          </ul>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s055">
+          <h2>55. Full Backup Manual</h2>
+          <ol>
+            <li>Plug in your external backup drive or prepare separate safe storage.</li>
+            <li>Create a clearly dated folder such as <code>Backup-2027-01-02</code>.</li>
+            <li>Copy your Documents, Pictures, Videos, Music, Downloads (items you want to keep), and project folders.</li>
+            <li>Write down or save any important custom preferences, bookmarks, or Wi-Fi names you rely on (never store plain passwords unsafely).</li>
+            <li>Wait for every copy progress bar to finish 100%.</li>
+            <li>Spot-check your backup using Section 57, then safely eject and unplug the backup drive before updating.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s056">
+          <h2>56. Choosing Backup Storage</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Option</th><th>Best For</th><th>Reminder</th></tr></thead>
+              <tbody>
+                <tr><td>USB Flash Drive</td><td>Documents, school work, small folders</td><td>Quality brand; safely eject before unplugging.</td></tr>
+                <tr><td>External Drive / SSD</td><td>Large media libraries and full home backups</td><td>Unplug during the update itself for extra safety.</td></tr>
+                <tr><td>Second Computer / NAS</td><td>Households with multiple devices</td><td>Confirm copy finished before starting the update.</td></tr>
+                <tr><td>Trusted Cloud Backup</td><td>Off-site copies of small personal files</td><td>Do not upload passwords or private secrets unencrypted.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s057">
+          <h2>57. Checking Your Backups</h2>
+          <p>A backup only helps if it actually opens:</p>
+          <ol>
+            <li>Open your backup folder directly from the external drive.</li>
+            <li>Open 2–3 random files (a text note, an image, and a project file) to confirm they display properly.</li>
+            <li>Compare rough file counts and folder sizes against your originals.</li>
+            <li>Label the drive or note the date somewhere you will remember.</li>
+            <li>Safely eject the drive before starting PiOS Update Software.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s058">
+          <h2>58. Freeing Storage Safely</h2>
+          <p>If your device is nearly full, tidy up carefully before updating:</p>
+          <ol>
+            <li>Empty the Trash / Recycle Bin after confirming nothing important sits inside.</li>
+            <li>Move large old videos, archives, or recordings to an external drive (verify they open first).</li>
+            <li>Remove old installer files or duplicate downloads you no longer need.</li>
+            <li>Remove unused large apps you know you do not use.</li>
+            <li>Restart once so temporary space clears cleanly, then recheck available free space.</li>
+          </ol>
+          <div class="callout"><p><strong>Tip:</strong> Never delete unfamiliar system folders just to gain space — stick strictly to your own Trash, Downloads, duplicates, and media files.</p></div>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s059">
+          <h2>59. Power &amp; Adapter Manual</h2>
+          <ol>
+            <li>Use the official or properly rated power adapter recommended for your device.</li>
+            <li>Plug directly into a reliable wall outlet or trusted surge protector rather than a loose extension cord.</li>
+            <li>Avoid using weak phone chargers or shared multi-port hubs that drop voltage during busy work.</li>
+            <li>Check that power cables are not bent, frayed, or resting where someone could trip and yank them out.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s060">
+          <h2>60. Battery Device Manual</h2>
+          <ol>
+            <li>Charge the battery to at least <strong>50% or higher</strong> before beginning — even if you plan to stay plugged in.</li>
+            <li>Keep the charger connected throughout the entire update and restart.</li>
+            <li>Temporarily disable aggressive sleep or lid-close interruptions while updating so the screen stays awake.</li>
+            <li>Keep the lid open until the first boot after restarting completes cleanly.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s061">
+          <h2>61. Home Network Preparation</h2>
+          <ol>
+            <li>Confirm other web pages load normally before starting an update.</li>
+            <li>Pause large video downloads, cloud syncs, or online game patches on the same device.</li>
+            <li>If Wi-Fi signal is weak, move closer to the router or connect an Ethernet cable.</li>
+            <li>Do not restart your Wi-Fi router while an update is actively downloading.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s062">
+          <h2>62. Wired vs. Wireless Manual</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Connection</th><th>Pros</th><th>Tips</th></tr></thead>
+              <tbody>
+                <tr><td>Wired (Ethernet)</td><td>Steadiest, fastest, unaffected by Wi-Fi interference</td><td>Click cable firmly until latched; ideal for updates.</td></tr>
+                <tr><td>Private Wi-Fi</td><td>Convenient and cable-free</td><td>Stay close to router; avoid weak 1-bar signals.</td></tr>
+                <tr><td>Mobile Hotspot</td><td>Useful backup if home internet is down</td><td>Check data limits; keep phone charged and close by.</td></tr>
+                <tr><td>Public Hotspot</td><td>Not recommended</td><td>Avoid unless no trusted private option exists (Section 99).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s063">
+          <h2>63. Running an Update Step-by-Step</h2>
+          <ol>
+            <li>Confirm Sections 54–61 checks are complete and your backup drive is safely unplugged.</li>
+            <li>Close extra apps, video players, and editing windows.</li>
+            <li>Open official PiOS Update Software.</li>
+            <li>Select the option to check for updates and wait calmly for the result.</li>
+            <li>If an update is available, read any displayed summary notes carefully.</li>
+            <li>Start the update and keep hands off power buttons, cables, and shutdown controls.</li>
+            <li>When completion is shown, proceed straight to Section 65 to restart properly.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s064">
+          <h2>64. Reading On-Screen Prompts</h2>
+          <ul>
+            <li><strong>Release Notes:</strong> Brief overview of visible changes and reminders (such as restarting afterward).</li>
+            <li><strong>Progress Indicators:</strong> May pause briefly while preparing or finishing steps — pausing briefly is normal (see Section 86).</li>
+            <li><strong>Restart Prompt:</strong> Indicates updated items are waiting for a clean reboot before becoming active.</li>
+            <li><strong>Warning or Cancel Prompt:</strong> Read every word calmly; never click around or bypass a protective warning (see Sections 87–88).</li>
+          </ul>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s065">
+          <h2>65. Post-Update Restart Manual</h2>
+          <ol>
+            <li>Double-check that no unsaved documents are open.</li>
+            <li>Use the normal Restart option inside PiOS (do not yank power to force a restart).</li>
+            <li>Allow the screen to go dark and come back up on its own — wait patiently even if it takes slightly longer than usual (Section 92).</li>
+            <li>Once the login or desktop screen returns, proceed to Sections 66–73 for a quick health check.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s066">
+          <h2>66. First-Boot Verification</h2>
+          <p>Run this 60-second check right after your post-update restart:</p>
+          <ol>
+            <li>Confirm you reach the lock screen / desktop smoothly.</li>
+            <li>Confirm date, time, and status indicators look right.</li>
+            <li>Open one simple app and close it normally.</li>
+            <li>Open a couple of ordinary personal files to confirm everything is where you expect.</li>
+            <li>Check that network, audio, and pointer respond promptly.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s067">
+          <h2>67. Display &amp; Resolution Check</h2>
+          <ol>
+            <li>Check that text is sharp, icons are not stretched, and screen edges are not cut off.</li>
+            <li>Confirm brightness and lock screen layout display smoothly.</li>
+            <li>If anything looks oversized, blurry, or cropped, see Section 95.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s068">
+          <h2>68. Sound &amp; Audio Check</h2>
+          <ol>
+            <li>Check the volume level and make sure mute is not turned on.</li>
+            <li>Confirm the right speaker or headphone output is selected.</li>
+            <li>Play a brief harmless sound clip to confirm left/right output works cleanly.</li>
+            <li>If audio is silent or missing, see Section 97.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s069">
+          <h2>69. Keyboard, Mouse &amp; Touch</h2>
+          <ol>
+            <li>Move the pointer smoothly across all four corners of the screen.</li>
+            <li>Test left-click, right-click, and scrolling.</li>
+            <li>Type a few test letters into a blank note to confirm layout and repeat rate feel normal.</li>
+            <li>On touchscreens, test a gentle tap and drag gesture. If unresponsive, see Section 96.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s070">
+          <h2>70. Network &amp; Wi-Fi Check</h2>
+          <ol>
+            <li>Confirm the available network adapter shows up accurately in network controls.</li>
+            <li>Verify Wi-Fi reconnects to your home network (or wired link shows connected).</li>
+            <li>Load one trusted webpage to confirm normal browsing works.</li>
+            <li>If missing or disconnected, see Section 98.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s071">
+          <h2>71. Storage &amp; Files Check</h2>
+          <ol>
+            <li>Confirm remaining free space looks healthy (not unexpectedly zero).</li>
+            <li>Spot-check your Documents, Pictures, and project folders.</li>
+            <li>Reconnect your external backup drive briefly only after the update and restart are fully finished.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s072">
+          <h2>72. Date, Time &amp; Region Check</h2>
+          <ol>
+            <li>Verify the clock shows the right time, date, year, and time zone.</li>
+            <li>Wrong date/time settings can interfere with future updates — fix immediately if off (see Section 101).</li>
+            <li>Confirm language and keyboard layout match your preference.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s073">
+          <h2>73. Accessories Check Manual</h2>
+          <ol>
+            <li>Reconnect extra USB drives, printers, webcams, or adapters one at a time.</li>
+            <li>Test each accessory briefly so if one acts oddly you know immediately which device caused it.</li>
+            <li>If an accessory stops responding, follow Section 106.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s074">
+          <h2>74. Multiple Household Devices</h2>
+          <ol>
+            <li>Update <strong>one</strong> device first rather than starting every device in the house simultaneously.</li>
+            <li>Restart and verify that first device cleanly (Sections 65–73).</li>
+            <li>Once confirmed smooth, update remaining devices one or two at a time so Wi-Fi stays steady.</li>
+            <li>Never pass update files between household devices manually — update each through Official Channels.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s075">
+          <h2>75. Classroom &amp; Club Manual</h2>
+          <ol>
+            <li>Schedule updates outside active class or meeting hours.</li>
+            <li>Update a single pilot device first and confirm classroom apps and displays still work.</li>
+            <li>Roll updates out in small batches to avoid overloading shared Wi-Fi.</li>
+            <li>Do not build unauthorized local mirrors (see Section 110).</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s076">
+          <h2>76. Updating While Traveling</h2>
+          <ol>
+            <li>Ask yourself whether the update can wait until you return home to trusted power and Wi-Fi.</li>
+            <li>Avoid starting updates right before a flight, train ride, presentation, or deadline.</li>
+            <li>If urgent while traveling, prefer a trusted personal mobile hotspot over open hotel Wi-Fi (check data caps first).</li>
+            <li>Carry a printed copy of troubleshooting steps if traveling without backup devices.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s077">
+          <h2>77. Long-Idle Device Manual</h2>
+          <p>For a PiOS device turned off in a drawer or closet for months:</p>
+          <ol>
+            <li>Inspect cables, vents, and plugs for dust or damage before powering on.</li>
+            <li>Let the device sit powered on for 5–10 minutes and check that date/time updates accurately (Section 72).</li>
+            <li>Back up old files immediately — old storage media can degrade quietly while idle.</li>
+            <li>Free up space (Section 58) and confirm stable internet before checking for updates.</li>
+            <li>Restart after updating, then check once more if prompted.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s078">
+          <h2>78. Saving &amp; Printing Offline</h2>
+          <p>This page is print-friendly out of the box:</p>
+          <ol>
+            <li>Press <code>Ctrl+P</code> (or <code>Cmd+P</code> on macOS) and choose <strong>Save as PDF</strong> or your printer.</li>
+            <li>The left sidebar and small top-jump links automatically hide when printing so the manual prints cleanly.</li>
+            <li>Check the Effective Date in Section 2 occasionally so your offline copy stays current.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <!-- PART VII: FAILURE HANDBOOK -->
+        <div class="part-banner">Part VII — Failure Reference &amp; Recovery Handbook (Sections 79–108)</div>
+
+        <section id="s079">
+          <h2>79. Failure Golden Rules</h2>
+          <ol>
+            <li><strong>Stay calm &amp; do not yank power:</strong> Forced shutdowns make small pauses much worse.</li>
+            <li><strong>Read the exact message:</strong> Write down or photograph the screen wording before dismissing it.</li>
+            <li><strong>Never bypass stops or warnings:</strong> Protective cancellations exist to keep your device safe.</li>
+            <li><strong>Never search for unofficial files:</strong> Outside "fix" downloads create bigger risks than waiting.</li>
+            <li><strong>Change one thing at a time:</strong> Test one simple fix, then observe before trying the next.</li>
+            <li><strong>Protect your backups first:</strong> Leave backup drives unplugged during retries.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s080">
+          <h2>80. Failure Severity Guide</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Level</th><th>Typical Signs</th><th>First Approach</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Minor</strong></td><td>Slow progress, missing new visual until reboot, small setting shift</td><td>Wait calmly or restart once (Sections 85, 102, 105).</td></tr>
+                <tr><td><strong>Moderate</strong></td><td>Update will not start, cancels itself, low storage, wrong clock, Wi-Fi filter</td><td>Fix space/clock/network and retry safely (Sections 82–101).</td></tr>
+                <tr><td><strong>Disruptive</strong></td><td>Blank screen, dead mouse/keyboard, missing Wi-Fi or audio after reboot</td><td>Check cables, power cycle cleanly once, test one accessory at a time (Sections 94–98, 106).</td></tr>
+                <tr><td><strong>Critical</strong></td><td>Repeated boot stall after power loss or unofficial file installed</td><td>Stop forcing retries; preserve data and seek official guidance or clean recovery (Sections 90, 93, 104).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s081">
+          <h2>81. First 5 Minutes Checklist</h2>
+          <ol>
+            <li>Do <strong>not</strong> click repeatedly or press power over and over.</li>
+            <li>Write down the time, what step was running, and any message shown on screen.</li>
+            <li>Confirm the power cable is still seated and the wall outlet has power.</li>
+            <li>Check on another device (like a phone) whether your home Wi-Fi is still working.</li>
+            <li>Wait 2–3 full minutes if the screen is simply busy before deciding to intervene.</li>
+            <li>Jump straight to the matching failure section (82–107) below.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s082">
+          <h2>82. Update Will Not Start</h2>
+          <h3>Possible Causes</h3>
+          <p>Offline connection, temporary service maintenance, low free storage, wrong clock, or background app lock.</p>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Confirm another trusted webpage opens normally.</li>
+            <li>Check free storage space (Section 58) and clock accuracy (Section 101).</li>
+            <li>Save work and restart your device once.</li>
+            <li>Wait 10 minutes and retry through Official Channels.</li>
+            <li>If still stuck, check Section 107 (service outage).</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s083">
+          <h2>83. Option or Button Unavailable</h2>
+          <h3>Possible Causes</h3>
+          <p>Already up to date, another check already running, unsupported setup, or offline mode.</p>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Verify internet is active and no second updater window is already open.</li>
+            <li>Wait 2 minutes to see if a background check finishes.</li>
+            <li>Restart PiOS cleanly and reopen official PiOS Update Software once.</li>
+            <li>Confirm your device is a Supported Device (Section 36).</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s084">
+          <h2>84. Connection Drops Mid-Update</h2>
+          <h3>Possible Causes</h3>
+          <p>Wi-Fi flicker, router reboot, weak signal, mobile hotspot loss, or ISP hiccup.</p>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Do not turn off the device immediately — let it stop cleanly and show a status message.</li>
+            <li>Confirm internet works again (move closer to the router or plug in Ethernet).</li>
+            <li>Restart the device once if needed so network hardware resets cleanly.</li>
+            <li>Open official PiOS Update Software and retry calmly from the start.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s085">
+          <h2>85. Slow or Stalled Progress</h2>
+          <h3>Possible Causes</h3>
+          <p>Busy household Wi-Fi, ISP congestion, large release, weak wireless signal, or heavy traffic on Official Channels.</p>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Pause 4K video streams, game downloads, and cloud backups on other devices.</li>
+            <li>Switch from weak Wi-Fi to wired Ethernet if available.</li>
+            <li>Give it 10–15 minutes of patience if indicator lights or network activity show steady work.</li>
+            <li>If truly stalled for over 30 minutes with zero progress, cancel cleanly (if allowed), wait an hour, and retry during a quieter time.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s086">
+          <h2>86. Progress Bar Looks Frozen</h2>
+          <h3>Why This Happens</h3>
+          <p>Some final finishing steps take longer than downloading and may appear to pause at the same percentage.</p>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Wait at least <strong>10–15 minutes</strong> without touching power.</li>
+            <li>Watch for subtle activity (storage light blinking, clock ticking, mouse pointer moving).</li>
+            <li>If the clock and pointer still respond after 20+ minutes with no change, cancel politely if a cancel option is shown, then restart and retry.</li>
+            <li>Only force-power-off as an absolute last resort if the entire device is completely unresponsive for 30+ minutes.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s087">
+          <h2>87. Update Cancels Automatically</h2>
+          <h3>Possible Causes</h3>
+          <p>Incomplete transfer, network interference, temporary mismatch, storage limit, or a protective safety check stopping an unreliable update.</p>
+          <h3>How to Fix</h3>
+          <ol>
+            <li><strong>Do not</strong> attempt to bypass or force installation.</li>
+            <li>Check Section 89 (storage), Section 101 (clock), and Section 99/100 (Wi-Fi portal or filter).</li>
+            <li>Switch to a trusted private home network or wired Ethernet.</li>
+            <li>Restart your device once and retry later through Official Channels.</li>
+            <li>If it keeps canceling identically, stop and follow Section 103.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s088">
+          <h2>88. Warning Message Stops Update</h2>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Read the full message slowly and write down the exact wording.</li>
+            <li>Do not dismiss it blindly or follow random "fix" commands from strangers online.</li>
+            <li>Disconnect untrusted public Wi-Fi and switch to a trusted home connection.</li>
+            <li>Ensure your device is a Supported Device running official software (not altered files).</li>
+            <li>Wait and check official notices before retrying.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s089">
+          <h2>89. Insufficient Storage Space</h2>
+          <h3>Possible Causes</h3>
+          <p>Full downloads folder, large unemptied Trash, huge media files, or leftover temporary data.</p>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Stop the update attempt calmly.</li>
+            <li>Follow Section 58 (Freeing Storage Safely) — empty Trash, move large personal videos to an external drive (verify first), clear duplicate downloads.</li>
+            <li>Leave generous extra breathing room beyond the minimum needed.</li>
+            <li>Restart once, confirm free space stayed open, then retry the update.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s090">
+          <h2>90. Low Battery or Power Loss</h2>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Restore reliable wall power immediately using the proper adapter (Section 59).</li>
+            <li>On battery devices, let it charge at least 15–20 minutes before turning back on.</li>
+            <li>Disconnect unneeded USB hubs and extra accessories.</li>
+            <li>Power the device on once and wait patiently without pressing keys repeatedly.</li>
+            <li>If it starts normally, check your files (Section 71), back up anything new, then retry the update with steady power.</li>
+            <li>If it will not finish starting up, proceed to Section 93.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s091">
+          <h2>91. Shutdown During Restart</h2>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Wait 60 seconds after the shutdown so power settles completely.</li>
+            <li>Check the power plug and outlet (test with a lamp if unsure the outlet works).</li>
+            <li>Remove extra external drives/hubs, leaving only screen, keyboard, and mouse attached.</li>
+            <li>Power on normally and wait patiently up to 5 minutes for startup to complete.</li>
+            <li>Once back in PiOS, check display/network/files (Sections 66–72) and verify the update status inside official PiOS Update Software.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s092">
+          <h2>92. Slow Restart After Update</h2>
+          <h3>Why This Happens</h3>
+          <p>First startup after an update often runs extra housekeeping steps and can take noticeably longer than a normal boot.</p>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Wait at least <strong>5–10 full minutes</strong> before assuming it is stuck.</li>
+            <li>Avoid tapping the power button repeatedly — interrupting first boot can cause real trouble.</li>
+            <li>Check whether the monitor simply went to sleep (gently move the mouse once).</li>
+            <li>Only move to Section 93 if there is no progress after 15+ minutes.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s093">
+          <h2>93. Stuck Starting Up</h2>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Confirm steady power and unplug non-essential USB accessories (keep only display, keyboard, mouse).</li>
+            <li>Check monitor input source (HDMI 1 vs HDMI 2) and cable snugness.</li>
+            <li>Wait 10 minutes to rule out a slow first boot (Section 92).</li>
+            <li>If genuinely frozen after 15+ minutes, perform <strong>one</strong> clean shutdown/restart cycle and watch for any text message on screen.</li>
+            <li>Write down any visible message in the Recovery Log (Section 108). Do <strong>not</strong> keep repeatedly force-resetting; protect your data using your external backup and follow official support guidance.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s094">
+          <h2>94. Blank or Black Screen</h2>
+          <h3>Possible Causes</h3>
+          <p>Monitor sleep, wrong HDMI input, loose video cable, resolution mismatch, or slow startup.</p>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Move the mouse or press <code>Shift</code> gently to wake the display.</li>
+            <li>Verify monitor power light is on and input matches the plugged cable.</li>
+            <li>Unplug and firmly reconnect both ends of the video cable (try a second known-good cable/port if available).</li>
+            <li>Check if the Caps Lock light responds when pressed (tells you the device itself is alive).</li>
+            <li>If alive with no picture, restart cleanly once and wait 3–5 minutes.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s095">
+          <h2>95. Wrong Display Resolution</h2>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Wait 1 minute after login in case display layout settles automatically.</li>
+            <li>Open system display settings and choose your monitor's recommended native resolution and scaling.</li>
+            <li>Restart once after applying changes.</li>
+            <li>If using an HDMI adapter or splitter, test connecting directly to the monitor once.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s096">
+          <h2>96. Keyboard or Mouse Dead</h2>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Check wireless battery level, power switch, and USB receiver dongle.</li>
+            <li>Unplug and plug the cable into a different USB port directly on the device (skip passive USB hubs).</li>
+            <li>Test with a simple wired keyboard or mouse if available.</li>
+            <li>If Bluetooth stopped after reboot, reconnect with a wired device once and re-pair inside settings.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s097">
+          <h2>97. No Sound or Missing Audio</h2>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Check volume slider, mute toggle, and physical speaker/headphone volume knob.</li>
+            <li>Open sound settings and confirm the intended output device is chosen (updates can occasionally reset selection to HDMI/monitor speakers).</li>
+            <li>Unplug and re-seat headphones or speakers firmly.</li>
+            <li>Test a different audio output or restart once cleanly.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s098">
+          <h2>98. Wi-Fi or Network Missing</h2>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Verify airplane/offline mode was not toggled on and check physical Wi-Fi switches if your device has one.</li>
+            <li>Open network controls and check whether your adapter is listed (restart once if missing).</li>
+            <li>Restart your home router/modem if other devices also lost Wi-Fi.</li>
+            <li>Test wired Ethernet temporarily if available to rule out wireless issues.</li>
+            <li>Forget your saved Wi-Fi network and reconnect cleanly with your Wi-Fi password.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s099">
+          <h2>99. Hotel / Captive Portal Block</h2>
+          <h3>Why This Happens</h3>
+          <p>Hotels, cafes, and airports intercept web requests until you click through a login/terms page, causing updates to fail or cancel.</p>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Open a browser and visit a normal page to complete the Wi-Fi sign-in portal first — or better yet, switch to a private hotspot or wait until you are home.</li>
+            <li>Avoid forcing updates across open public Wi-Fi (Section 47).</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s100">
+          <h2>100. Work / School Filter Block</h2>
+          <h3>Why This Happens</h3>
+          <p>Managed office, campus, or parental-control firewalls and inspection proxies may block update connections.</p>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Never attempt to bypass your school or workplace network rules.</li>
+            <li>Ask your network administrator for permission if updates are needed on campus/work, or perform the update later on your own home network.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s101">
+          <h2>101. Wrong System Clock</h2>
+          <h3>Why This Happens</h3>
+          <p>Devices without a clock battery or left unplugged for weeks can wake up showing the wrong year or hour, causing normal secure connections to reject updates.</p>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Open Date &amp; Time settings.</li>
+            <li>Select your correct time zone and set the current date and time accurately (or enable automatic time sync once online).</li>
+            <li>Restart PiOS once and retry checking for updates.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s102">
+          <h2>102. Changes Not Showing Up</h2>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Confirm the update actually reached completion (not canceled).</li>
+            <li>Perform a <strong>full restart</strong> of PiOS (log out/in alone is not always enough).</li>
+            <li>Re-open official PiOS Update Software afterward to verify no additional update step remains waiting.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s103">
+          <h2>103. Repeated Failure Loop</h2>
+          <h3>How to Fix</h3>
+          <ol>
+            <li><strong>Stop retrying after 2–3 failed attempts</strong> — repeating the exact same steps rarely helps and wastes bandwidth.</li>
+            <li>Complete the Recovery Log (Section 108) with date, time, network type, free space, and message wording.</li>
+            <li>Try testing once from a different trusted network (e.g., home wired or private hotspot) and after checking free space and clock.</li>
+            <li>If still failing, wait for an official notice or report concise non-sensitive details (Section 116).</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s104">
+          <h2>104. Unofficial File Installed</h2>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Stop using that file immediately and disconnect untrusted networks.</li>
+            <li>Delete the downloaded unofficial file so it cannot be run again.</li>
+            <li>Back up important personal documents carefully (do not copy suspicious programs onto your clean backup).</li>
+            <li>Return to Official Channels only and follow official guidance to restore a clean Supported Device state.</li>
+            <li>Report the fake source link if possible (Section 116).</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s105">
+          <h2>105. Settings or Layout Changed</h2>
+          <h3>Why This Happens</h3>
+          <p>Updates occasionally refine menus, defaults, lock screen options, or appearance controls.</p>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Read any short release note or included tip shown after updating.</li>
+            <li>Open system settings to adjust font, tint, display, sound, or network preferences back to your liking.</li>
+            <li>If something looks genuinely glitched rather than redesigned, restart once cleanly.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s106">
+          <h2>106. Accessory Stopped Working</h2>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Unplug the accessory, wait 10 seconds, and plug it into a different direct port.</li>
+            <li>Power-cycle the accessory itself (printers, hubs, docks, wireless speakers).</li>
+            <li>Test the accessory on a second device to confirm the accessory itself did not fail.</li>
+            <li>Restart PiOS once with the accessory unplugged, then plug it back in after login.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s107">
+          <h2>107. Service Outage or Down</h2>
+          <h3>How to Fix</h3>
+          <ol>
+            <li>Confirm your own internet works by loading two unrelated everyday websites.</li>
+            <li>Wait 30–60 minutes — hosting maintenance and temporary spikes usually resolve on their own.</li>
+            <li>Try once more later without searching for outside mirrors or third-party re-uploads.</li>
+          </ol>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s108">
+          <h2>108. Recovery Log Template</h2>
+          <p>Copy this simple blank log onto paper or a local note when tracking a stubborn issue (do <strong>not</strong> record passwords or private secrets):</p>
+          <pre>PiOS Update Recovery Log
+------------------------
+Date / Time:
+Device Type:
+Network Type (Wired / Home Wi-Fi / Hotspot / Public):
+Power Status (Wall Adapter / Battery %):
+Free Storage Available:
+Backup Made Before Attempt? (Yes / No):
+Clock Date &amp; Time Looked Accurate? (Yes / No):
+Step Where Failure Happened:
+Exact Message Shown On Screen:
+Fixes Already Tried:
+Result After Retry:
+Notes:</pre>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <!-- PART VIII: GOVERNANCE & LEGAL -->
+        <div class="part-banner">Part VIII — Organizations, Privacy, Legal &amp; Governance (Sections 109–122)</div>
+
+        <section id="s109">
+          <h2>109. Commercial &amp; Resale Policy</h2>
+          <p class="clause"><span class="clause-id">109.1 Prior Approval.</span> Selling, renting, paywalling, bundling, or commercially redistributing PiOS Update Software or Update Materials requires prior Written Permission.</p>
+          <p class="clause"><span class="clause-id">109.2 Hardware Sales.</span> Advertising or pre-loading official PiOS updates as part of commercial sales requires Written Permission.</p>
+          <p class="clause"><span class="clause-id">109.3 No False Titles.</span> Never claim "official distributor" or "authorized partner" status without Written Permission.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s110">
+          <h2>110. Schools &amp; Non-Profits</h2>
+          <p class="clause"><span class="clause-id">110.1 Direct Updates Allowed.</span> Schools, libraries, clubs, and non-profits may update lawfully managed Supported Devices directly through Official Channels without charging fees.</p>
+          <p class="clause"><span class="clause-id">110.2 Local Mirrors Restricted.</span> Shared mirrors, redistributed image packs, or offline local caches require prior Written Permission.</p>
+          <p class="clause"><span class="clause-id">110.3 Oversight.</span> Staff remain responsible for student and member compliance.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s111">
+          <h2>111. Repair Shops &amp; Technicians</h2>
+          <p class="clause"><span class="clause-id">111.1 Owner Consent.</span> Technicians may apply official updates directly through Official Channels only with owner consent and backup advice.</p>
+          <p class="clause"><span class="clause-id">111.2 No Update Fees or Packs.</span> Charging specifically for PiOS updates or keeping redistributed offline packs is prohibited (separate general repair labor is unaffected).</p>
+          <p class="clause"><span class="clause-id">111.3 No Official Claim.</span> Shops may not call themselves official PiOS support centers without Written Permission.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s112">
+          <h2>112. Privacy &amp; Data Notice</h2>
+          <p class="clause"><span class="clause-id">112.1 Static Page.</span> This website is pure static HTML, inline styling, and the PiOS logo image — zero active client scripts.</p>
+          <p class="clause"><span class="clause-id">112.2 Zero Tracking.</span> No ads, cookies, tracking pixels, analytics, user accounts, or personal submission forms operate on this page.</p>
+          <p class="clause"><span class="clause-id">112.3 Hosting Logs.</span> Standard internet request details (IP, headers, timestamp) may be handled by the hosting platform under its own privacy policies.</p>
+          <p class="clause"><span class="clause-id">112.4 Meta Signals.</span> This page requests reduced indexing and no referrer sharing; honoring depends on external software.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s113">
+          <h2>113. Third-Party Notices</h2>
+          <p class="clause"><span class="clause-id">113.1 Separate Rights.</span> Included Third-Party Materials remain owned by their respective authors under their own licenses.</p>
+          <p class="clause"><span class="clause-id">113.2 Companion File.</span> Full attributions and license texts reside in <a href="NOTICE.txt">NOTICE.txt</a>.</p>
+          <p class="clause"><span class="clause-id">113.3 Carve-Out.</span> Nothing in Sections 1–125 reduces rights granted directly by an applicable upstream license in <code>NOTICE.txt</code>.</p>
+          <p class="clause"><span class="clause-id">113.4 Non-Endorsement.</span> Listing a third-party author does not imply they endorse PiOS Update Software.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s114">
+          <h2>114. Legal &amp; Export Compliance</h2>
+          <p class="clause"><span class="clause-id">114.1 Local Laws.</span> You must comply with all laws applicable to your location and organization.</p>
+          <p class="clause"><span class="clause-id">114.2 Trade &amp; Export.</span> Access or transfer where barred by export-control or sanctions rules is prohibited.</p>
+          <p class="clause"><span class="clause-id">114.3 Consumer Law.</span> Non-waivable statutory consumer protections remain unaffected.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s115">
+          <h2>115. Accessibility Notice</h2>
+          <p class="clause"><span class="clause-id">115.1 Readable Design.</span> This document uses high-contrast black text on pure white, semantic headings, keyboard-friendly plain links, simple tables, and print-clean CSS so browsers, zoom tools, and screen readers can navigate effortlessly.</p>
+          <p class="clause"><span class="clause-id">115.2 Text Scaling.</span> Adjust font size freely with browser zoom (<code>Ctrl</code>/<code>Cmd</code> + <code>+</code> or <code>-</code>) without breaking layout.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s116">
+          <h2>116. Reporting Issues &amp; Misuse</h2>
+          <p class="clause"><span class="clause-id">116.1 What to Report.</span> Fake PiOS update pages, unauthorized mirrors, re-uploaded files, logo misuse, or severe post-update failures via official project channels where available.</p>
+          <p class="clause"><span class="clause-id">116.2 Safe Facts Only.</span> Include concise non-sensitive info (use Section 108 if reporting a failure) and public links for misuse reports. Never include passwords or private files.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s117">
+          <h2>117. Safe Troubleshooting Limits</h2>
+          <p class="clause"><span class="clause-id">117.1 Stop When Uncertain.</span> Never open hardware cases, touch exposed power supplies, run unfamiliar commands copied from strangers, or delete unknown system folders.</p>
+          <p class="clause"><span class="clause-id">117.2 No Service Testing.</span> Do not probe, scan, or attack Official Channels while troubleshooting.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s118">
+          <h2>118. Enforcement &amp; Termination</h2>
+          <p class="clause"><span class="clause-id">118.1 Actions.</span> Violations may lead to warnings, takedown requests for mirrors/fake pages, access throttling/blocking, revocation of Written Permission, or lawful remedies.</p>
+          <p class="clause"><span class="clause-id">118.2 Immediate Revocation.</span> Copying for redistribution, tampering, impersonation, or bypassing safeguards may end permission under Section 8 immediately.</p>
+          <p class="clause"><span class="clause-id">118.3 Exit Duties.</span> Upon revocation or voluntary stop, delete unauthorized copies and stop claiming affiliation. Core ownership, restrictions, disclaimers, and liability terms survive.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s119">
+          <h2>119. Disclaimer of Warranties</h2>
+          <div class="caps-block">
+            <p>TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, PIOS UPDATE SOFTWARE, THIS WEBSITE, ALL OFFICIAL CHANNELS, MANUALS, TROUBLESHOOTING GUIDES, AND UPDATE MATERIALS ARE PROVIDED <strong>"AS IS"</strong>, <strong>"WITH ALL FAULTS"</strong>, AND <strong>"AS AVAILABLE"</strong>, WITHOUT WARRANTY, GUARANTEE, OR CONDITION OF ANY KIND, EXPRESS, IMPLIED, OR STATUTORY.</p>
+            <p>ALL IMPLIED WARRANTIES — INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, QUIET ENJOYMENT, ACCURACY, COMPLETENESS, RELIABILITY, COMPATIBILITY, UNINTERRUPTED AVAILABILITY, FREEDOM FROM DEFECTS, AND NON-INFRINGEMENT — ARE EXPRESSLY DISCLAIMED.</p>
+          </div>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s120">
+          <h2>120. Liability &amp; Indemnification</h2>
+          <div class="caps-block">
+            <p>TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, THE MAINTAINER, OPERATORS, AND CONTRIBUTORS SHALL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES — INCLUDING LOSS OF DATA, FILES, SETTINGS, MEDIA, PROFITS, REVENUE, BUSINESS, GOODWILL, OR DOWNTIME — ARISING FROM OR RELATED TO PIOS UPDATE SOFTWARE, THIS PAGE, ANY MANUAL, OR ANY UPDATE MATERIALS, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</p>
+          </div>
+          <p class="clause"><span class="clause-id">120.1 Excluded Losses.</span> Includes unbacked-up data loss, unofficial downloads, power loss during updates, unsupported hardware, outages, and ignoring warnings.</p>
+          <p class="clause"><span class="clause-id">120.2 Indemnification.</span> To the extent allowed by law, you cover claims, costs, and damages caused by your breach of these Terms, unauthorized copying/redistribution, logo misuse, or illegal use.</p>
+          <p class="clause"><span class="clause-id">120.3 Legal Limits.</span> Where local law bars certain exclusions, liability is limited to the narrowest extent permitted.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s121">
+          <h2>121. General Legal Terms</h2>
+          <p class="clause"><span class="clause-id">121.1 Revisions.</span> Terms may be updated anytime upon publication here; continued use means acceptance.</p>
+          <p class="clause"><span class="clause-id">121.2 Severability.</span> Invalid clauses are narrowed or severed only as needed; the rest remains valid.</p>
+          <p class="clause"><span class="clause-id">121.3 No Waiver.</span> Delay in enforcing a rule never waives it.</p>
+          <p class="clause"><span class="clause-id">121.4 Entire Agreement.</span> This document plus <code>NOTICE.txt</code> (for Third-Party Materials) forms the complete policy agreement.</p>
+          <p class="clause"><span class="clause-id">121.5 Assignment.</span> Users may not assign permissions; the Maintainer may transfer operation freely.</p>
+          <p class="clause"><span class="clause-id">121.6 Force Majeure.</span> No liability for outages, natural events, power failures, or third-party failures beyond reasonable control.</p>
+          <p class="clause"><span class="clause-id">121.7 Language &amp; Survival.</span> English text controls over translations; IP, copying, branding, notices, disclaimers, liability, and general terms survive termination.</p>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s122">
+          <h2>122. Document Change Log</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Document ID</th><th>Summary of Update</th></tr></thead>
+              <tbody>
+                <tr><td>January 2, 2027</td><td>PIOS-UPD-MAN-125</td><td>Published 125-section edition adding full user manuals (Part VI), failure &amp; recovery handbook (Part VII), recovery log template, quick symptom matrix, glossary, and expanded FAQ.</td></tr>
+                <tr><td>January 2, 2027</td><td>PIOS-UPD-POL-001</td><td>Initial 62-section official plain-text policy notice and Terms publication.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <!-- PART IX: QUICK REFERENCE -->
+        <div class="part-banner">Part IX — Quick Reference, Glossary &amp; FAQ (Sections 123–125)</div>
+
+        <section id="s123">
+          <h2>123. Master Symptom-to-Fix Matrix</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Symptom</th><th>First Step</th><th>Guide</th></tr></thead>
+              <tbody>
+                <tr><td>Update will not start</td><td>Check internet, storage, clock, restart once</td><td><a href="#s082">Sec. 82</a></td></tr>
+                <tr><td>Update option unavailable</td><td>Wait for active check, verify supported device</td><td><a href="#s083">Sec. 83</a></td></tr>
+                <tr><td>Connection dropped mid-update</td><td>Reconnect steadily, restart, retry from start</td><td><a href="#s084">Sec. 84</a></td></tr>
+                <tr><td>Very slow download</td><td>Pause streams, use Ethernet, retry later</td><td><a href="#s085">Sec. 85</a></td></tr>
+                <tr><td>Progress looks frozen</td><td>Wait 10–15 min before intervening</td><td><a href="#s086">Sec. 86</a></td></tr>
+                <tr><td>Update canceled itself</td><td>Do not force; check storage/clock/network</td><td><a href="#s087">Sec. 87</a></td></tr>
+                <tr><td>Warning stopped update</td><td>Record wording, switch to trusted network</td><td><a href="#s088">Sec. 88</a></td></tr>
+                <tr><td>Out of storage space</td><td>Empty Trash, offload personal media, restart</td><td><a href="#s089">Sec. 89</a></td></tr>
+                <tr><td>Power lost / dead battery</td><td>Restore wall power, charge 20 min, boot once</td><td><a href="#s090">Sec. 90</a></td></tr>
+                <tr><td>Shutdown during restart</td><td>Unplug extras, check outlet, boot once</td><td><a href="#s091">Sec. 91</a></td></tr>
+                <tr><td>Slow restart after update</td><td>Wait 5–10 minutes patiently</td><td><a href="#s092">Sec. 92</a></td></tr>
+                <tr><td>Stuck starting up</td><td>Unplug extras, single clean cycle, log error</td><td><a href="#s093">Sec. 93</a></td></tr>
+                <tr><td>Blank / black screen</td><td>Wake monitor, check HDMI input/cable</td><td><a href="#s094">Sec. 94</a></td></tr>
+                <tr><td>Wrong resolution / stretch</td><td>Select native resolution, restart</td><td><a href="#s095">Sec. 95</a></td></tr>
+                <tr><td>Dead keyboard / mouse</td><td>Try direct USB port or wired backup</td><td><a href="#s096">Sec. 96</a></td></tr>
+                <tr><td>No sound</td><td>Check mute and chosen audio output</td><td><a href="#s097">Sec. 97</a></td></tr>
+                <tr><td>Wi-Fi / network missing</td><td>Check adapter/airplane toggle, reboot router</td><td><a href="#s098">Sec. 98</a></td></tr>
+                <tr><td>Hotel / cafe portal block</td><td>Use home Wi-Fi or personal hotspot</td><td><a href="#s099">Sec. 99</a></td></tr>
+                <tr><td>School / work filter block</td><td>Ask admin or update at home</td><td><a href="#s100">Sec. 100</a></td></tr>
+                <tr><td>Wrong date / time / year</td><td>Fix time zone and clock, restart</td><td><a href="#s101">Sec. 101</a></td></tr>
+                <tr><td>Changes not visible yet</td><td>Perform a full restart of PiOS</td><td><a href="#s102">Sec. 102</a></td></tr>
+                <tr><td>Fails every single retry</td><td>Stop after 2–3 tries, fill Recovery Log</td><td><a href="#s103">Sec. 103</a></td></tr>
+                <tr><td>Installed unofficial file</td><td>Delete immediately, use Official Channels</td><td><a href="#s104">Sec. 104</a></td></tr>
+                <tr><td>Settings look different</td><td>Check release notes and adjust settings</td><td><a href="#s105">Sec. 105</a></td></tr>
+                <tr><td>Accessory stopped working</td><td>Re-seat direct port, test on second device</td><td><a href="#s106">Sec. 106</a></td></tr>
+                <tr><td>Service unreachable</td><td>Wait 30–60 min; skip outside mirrors</td><td><a href="#s107">Sec. 107</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s124">
+          <h2>124. Plain-Language Glossary</h2>
+          <dl>
+            <dt>Backup</dt><dd>A separate copy of your important personal files stored outside the device being updated.</dd>
+            <dt>Captive Portal</dt><dd>A Wi-Fi login screen (common at hotels, cafes, and airports) that blocks normal internet traffic until signed in.</dd>
+            <dt>Clean Restart</dt><dd>Using the normal Restart menu option rather than unplugging power.</dd>
+            <dt>Mirror</dt><dd>An outside copy of hosted files re-uploaded onto another site or server.</dd>
+            <dt>Native Resolution</dt><dd>The default crisp screen size a monitor is physically built to display.</dd>
+            <dt>Official Channel</dt><dd>The authorized source controlled by the Maintainer for delivering PiOS updates.</dd>
+            <dt>Peripheral / Accessory</dt><dd>An extra item plugged into a device, such as a keyboard, mouse, printer, speaker, monitor, or USB drive.</dd>
+            <dt>Proxy / Filter</dt><dd>A network gatekeeper used by some schools or workplaces that can block or modify connections.</dd>
+            <dt>Rollback</dt><dd>Returning from a newer release back to an older one (not guaranteed after updating).</dd>
+            <dt>SLA (Service-Level Agreement)</dt><dd>A guaranteed uptime contract — PiOS Update Software does not include one.</dd>
+            <dt>Unofficial Source</dt><dd>Any outside website, mirror, link, or chat file not authorized in writing by the Maintainer.</dd>
+          </dl>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <section id="s125">
+          <h2>125. Frequently Asked Questions</h2>
+          <dl>
+            <dt>1. Can I use PiOS Update Software?</dt><dd>Yes — on your own Supported Device via Official Channels, following Sections 1–121.</dd>
+            <dt>2. Is personal use free?</dt><dd>No fee is stated here for normal personal use; commercial resale or paywalling requires Written Permission.</dd>
+            <dt>3. Can I copy Update Materials to my own website?</dt><dd>No — copying, mirroring, and re-uploading are forbidden without Written Permission (Sections 12–15).</dd>
+            <dt>4. Can I make a "helpful" backup mirror?</dt><dd>No — community and archival mirrors also require Written Permission.</dd>
+            <dt>5. Can I send update files over chat, email, or USB?</dt><dd>No — have each user update directly through Official Channels.</dd>
+            <dt>6. Can I modify or share custom PiOS updates?</dt><dd>No — edited and unofficial builds are prohibited without Written Permission.</dd>
+            <dt>7. Can I reverse engineer PiOS Update Software?</dt><dd>No, except where mandatory law bars such restriction or an upstream license in <code>NOTICE.txt</code> allows it.</dd>
+            <dt>8. Can I use the PiOS logo or name in my own page or store?</dt><dd>Not in any way implying official status or endorsement without Written Permission (Section 27).</dd>
+            <dt>9. Can I link to this policy page?</dt><dd>Yes — plain accurate links without misleading frames are permitted (Section 28).</dd>
+            <dt>10. Why does this page hide internal techniques?</dt><dd>Internal methods and designs are deliberately excluded from this public document (Section 48).</dd>
+            <dt>11. Why are there no manual download buttons here?</dt><dd>Updates are delivered through official PiOS Update Software, not manual links on this notice page.</dd>
+            <dt>12. Should I install a PiOS update someone sent me online?</dt><dd>No — delete unofficial files and use Official Channels exclusively (Section 104).</dd>
+            <dt>13. What should I do first if an update fails?</dt><dd>Stay calm, do not yank power, write down the message, and check Section 81 and Section 123.</dd>
+            <dt>14. Why does an update cancel itself?</dt><dd>Usually due to interrupted transfers, network interference, low storage, wrong clock, or protective checks. Never force it (Section 87).</dd>
+            <dt>15. How long should I wait if a progress bar looks frozen?</dt><dd>Wait 10–15 calm minutes while watching for subtle activity before intervening (Section 86).</dd>
+            <dt>16. What if my screen is black after restarting?</dt><dd>Wake the monitor, verify HDMI input/cable, check Caps Lock light, and follow Section 94.</dd>
+            <dt>17. What if my mouse or keyboard stopped working?</dt><dd>Try a direct USB port, check wireless batteries, or plug in a wired backup (Section 96).</dd>
+            <dt>18. What if audio is silent after an update?</dt><dd>Check mute and verify the right speaker/headphone output is selected (Section 97).</dd>
+            <dt>19. What if Wi-Fi disappeared after updating?</dt><dd>Check airplane/hardware toggles, reboot router, or test wired Ethernet (Section 98).</dd>
+            <dt>20. Can wrong date and time really block updates?</dt><dd>Yes — fix your time zone, date, and year, restart, and retry (Section 101).</dd>
+            <dt>21. Why did hotel or school Wi-Fi stop my update?</dt><dd>Login portals and filtering proxies interfere with updates — use trusted home Wi-Fi when possible (Sections 99–100).</dd>
+            <dt>22. How many times should I retry a failing update?</dt><dd>Stop after 2–3 tries, complete the Recovery Log (Section 108), and check official notices.</dd>
+            <dt>23. Do I have to back up before updating?</dt><dd>Yes — always back up personal files onto separate external storage first (Sections 50, 55–57).</dd>
+            <dt>24. Do I have to restart after updating?</dt><dd>Yes — restart whenever prompted or recommended so updates take full effect (Sections 34, 65).</dd>
+            <dt>25. Can I roll back to an older version later?</dt><dd>No rollback is guaranteed after a newer release installs (Section 35).</dd>
+            <dt>26. Can schools or clubs use PiOS Update Software?</dt><dd>Yes, directly through Official Channels without mirroring or charging fees (Section 110).</dd>
+            <dt>27. Can repair shops keep offline update packs?</dt><dd>No — offline redistributed packs or charging for updates themselves require Written Permission (Section 111).</dd>
+            <dt>28. Can I print this manual for offline reading?</dt><dd>Yes — use Print / Save as PDF; the sidebar hides automatically (Section 78).</dd>
+            <dt>29. Does this webpage track me or run scripts?</dt><dd>No — zero active scripts, cookies, ads, analytics, accounts, or forms (Section 112).</dd>
+            <dt>30. Where are third-party copyright notices and licenses?</dt><dd>All upstream credits and license texts live in <a href="NOTICE.txt">NOTICE.txt</a> (Section 113).</dd>
+          </dl>
+          <a class="back-top" href="#top">[Back to top]</a>
+        </section>
+
+        <footer>
+          <img src="pios-logo.png" alt="PiOS Logo" class="footer-logo">
+          <div class="footer-text">
+            <p><strong>PiOS Update Software</strong> &mdash; Official Terms, User Manuals, Failure Handbook &amp; Reference (Sections 1–125)</p>
+            <p>Document ID: PIOS-UPD-MAN-125 &nbsp;|&nbsp; Effective Date: January 2, 2027 &nbsp;|&nbsp; All rights reserved except where separate licenses apply to Third-Party Materials.</p>
+            <p>References: <a href="NOTICE.txt">NOTICE.txt</a> &nbsp;|&nbsp; <a href="#top">Return to top</a></p>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+
+  </div>
+</body>
+</html>
